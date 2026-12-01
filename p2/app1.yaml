@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: p2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app1
+  namespace: p2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app1
+  template:
+    metadata:
+      labels:
+        app: app1
+    spec:
+      containers:
+        - name: hello-kubernetes
+          env:
+            - name: MESSAGE
+              value: "Hello from app1."
+          image: ghcr.io/paulbouwer/hello-kubernetes:1.11@sha256:1334b75ba21ee791e57aa14c55205d5f1fc9d8f53cbd21eea121d689df2737ad
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app1
+  namespace: p2
+spec:
+  selector:
+    app: app1
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2
+  namespace: p2
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app2
+  template:
+    metadata:
+      labels:
+        app: app2
+    spec:
+      containers:
+        - name: hello-kubernetes
+          env:
+            - name: MESSAGE
+              value: "Hello from app2."
+          image: ghcr.io/paulbouwer/hello-kubernetes:1.11@sha256:1334b75ba21ee791e57aa14c55205d5f1fc9d8f53cbd21eea121d689df2737ad
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2
+  namespace: p2
+spec:
+  selector:
+    app: app2
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app3
+  namespace: p2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app3
+  template:
+    metadata:
+      labels:
+        app: app3
+    spec:
+      containers:
+        - name: hello-kubernetes
+          env:
+            - name: MESSAGE
+              value: "Hello from app3."
+          image: ghcr.io/paulbouwer/hello-kubernetes:1.11@sha256:1334b75ba21ee791e57aa14c55205d5f1fc9d8f53cbd21eea121d689df2737ad
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app3
+  namespace: p2
+spec:
+  selector:
+    app: app3
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
